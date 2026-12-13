@@ -1,5 +1,0 @@
-{
-  "version": 1,
-  "status": "fail",
-  "message": "/solution/src/leap.lfe:1: missing token\n\nmake: *** [Makefile:20: test] Error 1"
-}
