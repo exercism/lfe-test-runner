@@ -1,4 +1,4 @@
 tests/*/results.json
 tests/*/_build/
 tests/*/rebar3.crashdump
-pre-coompiled/_build
+bootstrap/_build

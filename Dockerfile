@@ -1,13 +1,17 @@
-FROM erlang:27.3.0.0-alpine
+FROM hexpm/erlang:29.1-alpine-3.24.2
+
+ENV REBAR_VERSION=3.27.0
 
 RUN apk add --no-cache bash jq coreutils make
 
+ADD --chmod=755 https://github.com/erlang/rebar3/releases/download/${REBAR_VERSION}/rebar3 /usr/local/bin/rebar3
+
 WORKDIR /opt/test-runner
 
-COPY pre-compiled/ .
-RUN make
+COPY bootstrap/ .
 RUN make test
-RUN rm -rf _build/default/lib/leap _build/test/lib/leap
+RUN rm -rf _build/test/lib/leap
 
 COPY . .
+RUN erlc -Wall -Werror -o runner runner/exercism_listener.erl runner/exercism_test_source.erl
 ENTRYPOINT ["/opt/test-runner/bin/run.sh"]

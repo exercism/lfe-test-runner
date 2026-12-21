@@ -15,6 +15,8 @@
 # Example:
 # ./bin/run.sh two-fer /absolute/path/to/two-fer/solution/folder/ /absolute/path/to/output/directory/
 
+set -eo pipefail
+
 # If any required arguments is missing, print the usage and exit
 if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
     echo "usage: ./bin/run.sh exercise-slug /absolute/path/to/two-fer/solution/folder/ /absolute/path/to/output/directory/"
@@ -32,27 +34,51 @@ mkdir -p "${output_dir}"
 
 echo "${slug}: testing..."
 
-pushd "${input_dir}" > /dev/null
+run_dir=$(mktemp -d "${output_dir}/.run.XXXXXX")
+trap 'rm -rf -- "${run_dir}"' EXIT
+project_dir="${run_dir}/solution"
+report_file="${run_dir}/report.json"
+temp_results_file="${run_dir}/results.json"
+build_log="${run_dir}/build.log"
+sanitized_log="${run_dir}/sanitized.log"
+mkdir -p "${project_dir}"
 
-cp -R "${root_dir}/_build" .
+# Copy the submission and cached dependencies into the project directory
+cp -a -- "${input_dir}/." "${project_dir}/"
+chmod u+w -- "${project_dir}"
+cp -R "${root_dir}/_build" "${project_dir}/"
+
+# Add the listener options to the staged Rebar config
+cat "${root_dir}/bootstrap/eunit.config" >> "${project_dir}/rebar.config"
 
 # Run the tests for the provided implementation file and redirect stdout and
 # stderr to capture it
-test_output=$(make test 2>&1)
+EXERCISM_RESULTS="${report_file}" \
+EXERCISM_WORK_DIR="${run_dir}" \
+ERL_AFLAGS="-pa \"${root_dir}/runner\" -pa \"${root_dir}/_build/default/lib/lfe/ebin\" -s exercism_test_source unskip ${ERL_AFLAGS:-}" \
+make -C "${project_dir}" -s test > "${build_log}" 2>&1 || :
 
-exit_code=$?
-
-popd > /dev/null
-
-# Write the results.json file based on the exit code of the command that was
-# just executed that tested the implementation file
-if [ $exit_code -eq 0 ]; then
-    jq -n '{version: 1, status: "pass"}' > ${results_file}
+if [ -s "${report_file}" ]; then
+    jq '(.message, .tests[]?.message | strings) |= trim' "${report_file}" > "${temp_results_file}"
 else
     # Sanitize the output
-    sanitized_test_output=$(printf "${test_output}" | sed -E -e '1,2d' -e '/^(===>| ~~>)/d')
-
-    jq -n --arg output "${sanitized_test_output}" '{version: 1, status: "fail", message: $output}' > ${results_file}
+    sed -E \
+        -e '/^===> File Errors:/,/^[^[:blank:]]/ { /^===>/d; /^[[:blank:]]/d; }' \
+        -e '1,2d' \
+        -e '/^(===>| ~~>)/d' \
+        -e '/^[[:blank:]]*$/d' \
+        -e "s~${project_dir}~<solution-dir>~g" \
+        -e "s~${input_dir}~<solution-dir>~g" "${build_log}" > "${sanitized_log}"
+    if [ ! -s "${sanitized_log}" ]; then
+        jq -n '{message: "No EUnit results were produced.", status: "error", tests: [], version: 3}' > "${temp_results_file}"
+    else
+        jq --sort-keys -Rs '
+            ltrim | .[:10000] | rtrim |
+            {version: 3, status: "error", message: ., tests: []}
+        ' "${sanitized_log}" > "${temp_results_file}"
+    fi
 fi
+
+mv "${temp_results_file}" "${results_file}"
 
 echo "${slug}: done"

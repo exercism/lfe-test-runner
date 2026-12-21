@@ -6,3 +6,4 @@ tests/
 .gitattributes
 .dockerignore
 Dockerfile
+bootstrap/_build/
