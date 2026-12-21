@@ -1,0 +1,7 @@
+{application, 'error-if-syntax-error',
+ [{description, "Error if syntax error"},
+  {vsn, "0.0.1"},
+  {modules, ['error-if-syntax-error']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.

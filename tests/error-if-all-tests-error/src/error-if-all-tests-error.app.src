@@ -1,0 +1,7 @@
+{application, 'error-if-all-tests-error',
+ [{description, "Error if all tests error"},
+  {vsn, "0.0.1"},
+  {modules, ['error-if-all-tests-error']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.

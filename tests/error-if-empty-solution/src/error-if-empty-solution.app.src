@@ -1,0 +1,7 @@
+{application, 'error-if-empty-solution',
+ [{description, "Error if empty solution"},
+  {vsn, "0.0.1"},
+  {modules, ['error-if-empty-solution']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.
