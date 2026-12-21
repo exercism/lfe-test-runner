@@ -1,0 +1,7 @@
+{application, 'misc-message-capped',
+ [{description, "Misc message capped"},
+  {vsn, "0.0.1"},
+  {modules, ['misc-message-capped']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.
