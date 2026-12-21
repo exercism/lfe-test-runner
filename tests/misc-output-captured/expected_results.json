@@ -1,0 +1,13 @@
+{
+  "message": null,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "prints-output",
+      "output": "hello",
+      "status": "pass",
+      "test_code": "(misc-output-captured:print)"
+    }
+  ],
+  "version": 3
+}
