@@ -1,0 +1,7 @@
+{application, 'misc-tests-unskipped',
+ [{description, "Misc tests unskipped"},
+  {vsn, "0.0.1"},
+  {modules, ['misc-tests-unskipped']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.

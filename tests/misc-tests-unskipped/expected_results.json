@@ -1,0 +1,18 @@
+{
+  "message": null,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "ordinary-pass",
+      "status": "pass",
+      "test_code": "(is (misc-tests-unskipped:identity 'true))"
+    },
+    {
+      "message": "assert failed: (misc-tests-unskipped:identity (quote false))\nExpected: true\nActual: false",
+      "name": "skipped-failure",
+      "status": "fail",
+      "test_code": "(is (misc-tests-unskipped:identity 'false))"
+    }
+  ],
+  "version": 3
+}
