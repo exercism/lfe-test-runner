@@ -1,0 +1,7 @@
+{application, 'pass-if-all-tests-pass',
+ [{description, "Pass if all tests pass"},
+  {vsn, "0.0.1"},
+  {modules, ['pass-if-all-tests-pass']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.

@@ -1,0 +1,17 @@
+{
+  "message": null,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "returns-true",
+      "status": "pass",
+      "test_code": "(is (pass-if-all-tests-pass:identity 'true))"
+    },
+    {
+      "name": "returns-false",
+      "status": "pass",
+      "test_code": "(is-not (pass-if-all-tests-pass:identity 'false))"
+    }
+  ],
+  "version": 3
+}
