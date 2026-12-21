@@ -1,0 +1,18 @@
+{
+  "message": null,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "test-passes",
+      "status": "pass",
+      "test_code": "(is (fail-if-a-test-errors:identity 'true))"
+    },
+    {
+      "message": "'my-error'",
+      "name": "test-errors",
+      "status": "error",
+      "test_code": "(is (fail-if-a-test-errors:error 'true))"
+    }
+  ],
+  "version": 3
+}

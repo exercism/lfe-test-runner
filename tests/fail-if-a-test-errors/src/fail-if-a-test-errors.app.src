@@ -1,0 +1,7 @@
+{application, 'fail-if-a-test-errors',
+ [{description, "Fail if a test errors"},
+  {vsn, "0.0.1"},
+  {modules, ['fail-if-a-test-errors']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.
