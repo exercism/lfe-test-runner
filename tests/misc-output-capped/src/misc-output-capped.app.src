@@ -1,0 +1,7 @@
+{application, 'misc-output-capped',
+ [{description, "Misc output capped"},
+  {vsn, "0.0.1"},
+  {modules, ['misc-output-capped']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.
