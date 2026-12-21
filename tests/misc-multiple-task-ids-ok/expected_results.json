@@ -1,0 +1,25 @@
+{
+  "message": null,
+  "status": "pass",
+  "tests": [
+    {
+      "name": "first-test",
+      "status": "pass",
+      "task_id": 1,
+      "test_code": "(is-equal 1 (misc-multiple-task-ids-ok:identity 1))"
+    },
+    {
+      "name": "second-test",
+      "status": "pass",
+      "task_id": 1,
+      "test_code": "(is-equal 2 (misc-multiple-task-ids-ok:identity 2))"
+    },
+    {
+      "name": "third-test",
+      "status": "pass",
+      "task_id": 2,
+      "test_code": "(is-equal 3 (misc-multiple-task-ids-ok:identity 3))"
+    }
+  ],
+  "version": 3
+}

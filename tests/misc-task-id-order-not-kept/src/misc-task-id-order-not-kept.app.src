@@ -1,0 +1,7 @@
+{application, 'misc-task-id-order-not-kept',
+ [{description, "Misc task id order not kept"},
+  {vsn, "0.0.1"},
+  {modules, ['misc-task-id-order-not-kept']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.

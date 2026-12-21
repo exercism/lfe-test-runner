@@ -1,0 +1,7 @@
+{application, 'misc-multiple-task-ids-ok',
+ [{description, "Misc multiple task ids ok"},
+  {vsn, "0.0.1"},
+  {modules, ['misc-multiple-task-ids-ok']},
+  {registered, []},
+  {applications, [kernel, stdlib]},
+  {env, []}]}.
