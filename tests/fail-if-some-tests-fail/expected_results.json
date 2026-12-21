@@ -1,0 +1,18 @@
+{
+  "message": null,
+  "status": "fail",
+  "tests": [
+    {
+      "name": "test-passes",
+      "status": "pass",
+      "test_code": "(is (fail-if-some-tests-fail:identity 'true))"
+    },
+    {
+      "message": "assert failed: (fail-if-some-tests-fail:identity (quote false))\nExpected: true\nActual: false",
+      "name": "test-fails",
+      "status": "fail",
+      "test_code": "(is (fail-if-some-tests-fail:identity 'false))"
+    }
+  ],
+  "version": 3
+}
