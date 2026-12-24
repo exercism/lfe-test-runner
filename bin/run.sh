@@ -34,7 +34,7 @@ mkdir -p "${output_dir}"
 
 echo "${slug}: testing..."
 
-run_dir=$(mktemp -d "${output_dir}/.run.XXXXXX")
+run_dir=$(mktemp -d)
 trap 'rm -rf -- "${run_dir}"' EXIT
 project_dir="${run_dir}/solution"
 report_file="${run_dir}/report.json"
