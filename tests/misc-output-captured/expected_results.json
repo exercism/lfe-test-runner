@@ -1,4 +1,10 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": null,
   "status": "pass",
   "tests": [
@@ -8,6 +14,5 @@
       "status": "pass",
       "test_code": "(misc-output-captured:print)"
     }
-  ],
-  "version": 3
+  ]
 }

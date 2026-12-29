@@ -70,11 +70,11 @@ else
         -e "s~${project_dir}~<solution-dir>~g" \
         -e "s~${input_dir}~<solution-dir>~g" "${build_log}" > "${sanitized_log}"
     if [ ! -s "${sanitized_log}" ]; then
-        jq -n '{message: "No EUnit results were produced.", status: "error", tests: [], version: 3}' > "${temp_results_file}"
+        jq -n '{message: "No EUnit results were produced.", status: "error", tests: [], features: {tests: ["results_per_test", "task_ids"]}}' > "${temp_results_file}"
     else
         jq --sort-keys -Rs '
             ltrim | .[:10000] | rtrim |
-            {version: 3, status: "error", message: ., tests: []}
+            {features: {tests: ["results_per_test", "task_ids"]}, status: "error", message: ., tests: []}
         ' "${sanitized_log}" > "${temp_results_file}"
     fi
 fi
