@@ -14,5 +14,10 @@
       "test_code": "(is (fail-if-a-test-errors:error 'true))"
     }
   ],
-  "version": 3
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  }
 }

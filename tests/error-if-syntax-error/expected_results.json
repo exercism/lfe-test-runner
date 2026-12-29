@@ -2,5 +2,10 @@
   "message": "<solution-dir>/src/error-if-syntax-error.lfe:4: missing token\nmake: *** [Makefile:20: test] Error 1",
   "status": "error",
   "tests": [],
-  "version": 3
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  }
 }

@@ -21,5 +21,10 @@
       "test_code": "(is-equal 3 (misc-multiple-task-ids-ok:identity 3))"
     }
   ],
-  "version": 3
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  }
 }
