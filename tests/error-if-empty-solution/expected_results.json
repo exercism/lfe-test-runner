@@ -1,6 +1,11 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": "Undefined function 'error-if-empty-solution':identity/1.",
   "status": "error",
-  "tests": [],
-  "version": 3
+  "tests": []
 }

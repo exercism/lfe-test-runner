@@ -1,6 +1,11 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": "'first-error'",
   "status": "error",
-  "tests": [],
-  "version": 3
+  "tests": []
 }

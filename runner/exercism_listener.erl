@@ -94,7 +94,7 @@ suite_report([#{status := Status} = FirstTest | Rest] = Tests) ->
     end.
 
 suite_report(Status, Message, Tests) ->
-    #{version => 3, status => Status, message => Message, tests => Tests}.
+    #{features => #{tests => [<<"results_per_test">>, <<"task_ids">>]}, status => Status, message => Message, tests => Tests}.
 
 test_result(ok) ->
     #{status => pass};

@@ -1,4 +1,10 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": null,
   "status": "pass",
   "tests": [
@@ -20,6 +26,5 @@
       "task_id": 2,
       "test_code": "(is-equal 3 (misc-multiple-task-ids-ok:identity 3))"
     }
-  ],
-  "version": 3
+  ]
 }

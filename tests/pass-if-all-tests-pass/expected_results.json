@@ -1,4 +1,10 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": null,
   "status": "pass",
   "tests": [
@@ -12,6 +18,5 @@
       "status": "pass",
       "test_code": "(is-not (pass-if-all-tests-pass:identity 'false))"
     }
-  ],
-  "version": 3
+  ]
 }

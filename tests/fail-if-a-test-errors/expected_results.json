@@ -1,4 +1,10 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": null,
   "status": "fail",
   "tests": [
@@ -13,6 +19,5 @@
       "status": "error",
       "test_code": "(is (fail-if-a-test-errors:error 'true))"
     }
-  ],
-  "version": 3
+  ]
 }

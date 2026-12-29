@@ -1,4 +1,10 @@
 {
+  "features": {
+    "tests": [
+      "results_per_test",
+      "task_ids"
+    ]
+  },
   "message": null,
   "status": "fail",
   "tests": [
@@ -13,6 +19,5 @@
       "status": "fail",
       "test_code": "(is (misc-tests-unskipped:identity 'false))"
     }
-  ],
-  "version": 3
+  ]
 }
